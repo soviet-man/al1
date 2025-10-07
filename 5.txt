@@ -1,0 +1,335 @@
+app.ts
+import { Component } from '@angular/core';
+
+import { Doctor } from "./doctor/doctor";
+
+@Component({
+  selector: 'app-root',
+  imports: [ Doctor],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected title = 'hospital';
+}
+
+app.html
+<app-doctor></app-doctor>
+
+faculty.html
+
+<div class="page-wrapper" style="background: url('assets/background.jpg') no-repeat center center fixed; background-size: cover; min-height: 100vh;">
+  <div class="table-container">
+    <table class="doctor-table">
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Designation</th>
+          <th>Branch</th>
+          <th>Research</th>
+          <th>Gender</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let doc of doctors">
+          <td><img [src]="doc.photo" alt="{{ doc.name }}" class="doctor-photo" /></td>
+          <td>{{ doc.name }}</td>
+          <td>{{ doc.branch }}</td> <!-- Using 'department' as designation -->
+          <td>{{ doc.designation }}</td> <!-- Using 'specialization' as branch -->
+          <td>{{ doc.research }}</td> <!-- Using 'experience' as research -->
+          <td>{{ doc.gender }}</td>
+          <td>{{ doc.email }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+faculty.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-doctor',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './doctor.html',
+  styleUrls: ['./doctor.css']
+})
+export class Doctor {
+  doctors = [
+     
+    {
+      name: 'Dr.B.Sreenivas Reedy',
+      designation: 'Principal',
+      branch: 'MEC',
+      research: '		Thermal Engineering',
+      gender: 'Male',
+      email: 'Principal@gprec.ac.in',
+      photo: 'assets/principal.png'
+    },
+      {
+      name: 'D.L.N. Prasunna',
+      designation: 'Assistant Professor',
+      branch: 'CSE',
+      research: 'Artificial Intelligence and Machine Learning',
+      gender: 'Female',
+      email: 'prasunna.cse@gprec.ac.in',
+      photo: 'assets/dlnp.jpg'
+    },
+    {
+      name: 'Devaki',
+      designation: '	Associate Professor & Dean Student Affairs',
+      branch: 'ME',
+      research: '	Production Engineering',
+      gender: 'Female',
+      email: 'devaki.me@gprec.ac.in',
+      photo: 'assets/devaki.png'
+    },
+   
+    {
+      name: 'Haritha',
+      designation: 'Assistant Professor',
+      branch: 'EEE',
+      research: 'Signal Communication',
+      gender: 'Female',
+      email: 'haritha.eee@gprec.ac.in',
+      photo: 'assets/haritha.png'
+    },
+    {
+      name: 'Jerusha',
+      designation: 'Assistant Professor',
+      branch: 'CSE',
+      research: 'ELT & Literature',
+      gender: 'Female',
+      email: 'jerusha.hs@gprec.ac.in',
+      photo: 'assets/jerusha.jpg'
+    },
+    {
+      name: 'K. Gayatri',
+      designation: 'Associate Professor',
+      branch: 'CSE',
+      research: '	Computer Networks',
+      gender: 'Female',
+      email: 'gayatri.cse@gprec.ac.in',
+      photo: 'assets/kgayathri.jpg'
+    },
+    {
+      name: ' Kiran',
+      designation: 'Professor',
+      branch: 'EEE',
+      research: 'Power Systems',
+      gender: 'Male',
+      email: 'kiran.eee@gprec.ac.in',
+      photo: 'assets/kiran.png'
+    },
+    {
+      name: 'Muni Lakshmi',
+      designation: 'Assistant Professor',
+      branch: 'H & B S',
+      research: 'Literature and ELT',
+      gender: 'Female',
+      email: 'munilakshmi.hs@gprec.ac.in',
+      photo: 'assets/munilakshmi.jpg'
+    },
+  
+    
+    {
+      name: 'Dr.N.K. Viswanath',
+      designation: 'HOD',
+      branch: 'CSE',
+      research: '	Wireless Networks',
+      gender: 'Male',
+      email: 'Hod@gprec.ac.in',
+      photo: 'assets/nkv.jpg'
+    },
+    
+    {
+      name: 'Sarath',
+      designation: 'Assistant Professor',
+      branch: 'ECE',
+      research: 'Wireless Networks',
+      gender: 'Male',
+      email: 'sarath.ece@gprec.ac.in',
+      photo: 'assets/sarath.png'
+    },
+    
+    {
+      name: 'Sudeer',
+      designation: 'Assistant Professor',
+      branch: 'ECE',
+      research: 'Digital Image Processing',
+      gender: 'Male',
+      email: 'sudeer.ece@gprec.ac.in',
+      photo: 'assets/sudeer.png'
+    },
+    {
+      name: 'Sumalatha',
+      designation: 'Associate Professor',
+      branch: 'H & BS',
+      research: '	ELT',
+      gender: 'Female',
+      email: 'sumalatha.h&bs@gprec.ac.in',
+      photo: 'assets/Sumalatha.jpg'
+    },
+    {
+      name: 'Suresh',
+      designation: 'Professor',
+      branch: 'Civil',
+      research: 'Structural Engineering',
+      gender: 'Male',
+      email: 'suresh.civil@gprec.ac.in',
+      photo: 'assets/suresh.jpg'
+    },
+    {
+      name: 'Sushmitha',
+      designation: 'Assistant Professor',
+      branch: 'Civil',
+      research: 'Construction and project management',
+      gender: 'Female',
+      email: 'sushmitha.cl@gprec.ac.in',
+      photo: 'assets/sushmitha.jpg'
+    },
+    {
+      name: 'Veera',
+      designation: '	Professor & Dean Placements & Corporate Relations',
+      branch: 'MEC',
+      research: '	IC Engines',
+      gender: 'Male',
+      email: 'veera.mec@gprec.ac.in',
+      photo: 'assets/veera.png'
+    },
+    {
+      name: 'Dr.Zahoor',
+      designation: 'Professor',
+      branch: 'CSE',
+      research: 'Networks, Cloud Computing, Big Data',
+      gender: 'Male',
+      email: 'zahoor.cse@gprec.ac.in',
+      photo: 'assets/zahoor.png'
+    }
+  ];
+}
+
+faculty.css
+body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  background: url('/assets/gprec.jpeg');
+  background-size: cover;
+  /* background-attachment: fixed; */
+  font-family: Arial, sans-serif;
+}
+
+/* Container that ensures full height + scrollability */
+.page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;      /* Center horizontally */
+  align-items: center;          /* Center vertically */
+  padding: 20px;
+  box-sizing: border-box;
+  background: transparent;
+  overflow: auto;
+}
+
+
+/* Table wrapper with overlay effect */
+.table-container {
+  position: relative;
+  max-width: 100%;
+  max-height: 80vh;
+  overflow-x: auto;
+  background: linear-gradient(to top,to right, #f9f7f7, #e0f7fa, #ffe0f0); /* Light gradient background */
+  padding: 25px;
+  border-radius: 16px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid #ddd;
+}
+
+/* Optional watermark overlay */
+.table-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: rgba(255, 255, 255, 0.85);
+  z-index: 0;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+/* Table styling */
+.doctor-table {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1000px; /* ensure horizontal scroll */
+  background-color: white;
+}
+
+.doctor-table th,
+.doctor-table td {
+  border: 1px solid #ccc;
+  padding: 10px;
+  text-align: center;
+}
+
+.doctor-table thead {
+  background-color: #f0f0f0;
+  font-weight: bold;
+}
+
+/* Image styling */
+.doctor-photo {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #aaa;
+}
+
+/* Availability colors */
+.available {
+  color: green;
+  font-weight: bold;
+}
+
+.unavailable {
+  color: red;
+  font-weight: bold;
+}
+
+/* Widen Designation column */
+.doctor-table td:nth-child(3),
+.doctor-table th:nth-child(3) {
+  min-width: 200px;
+}
+
+/* 👇 Add wider space for Email column */
+.doctor-table td:last-child,
+.doctor-table th:last-child {
+  min-width: 250px;
+  word-break: break-all; /* wrap long emails */
+  text-align: left;
+}
+
+index.html
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Hospital</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>
+

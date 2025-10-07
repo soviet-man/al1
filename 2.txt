@@ -1,0 +1,294 @@
+app.component.html
+
+<div class="container">
+  <!-- Student Component -->
+  <app-student></app-student>
+
+  <app-faculty></app-faculty>
+</div>
+
+student.component.html
+
+<h2>Student Registration 📚</h2>
+<img src="assets/stu.jpg" alt="Student Image" width="200" />
+
+<body>
+
+  <div class="form-container">
+    <h3>Student Registration Form</h3>
+    <form>
+      <div>
+        <label>Full Name:</label>
+        <input type="text" name="fullName" ngModel required />
+      </div>
+
+      <div>
+        <label>Roll Number:</label>
+        <input type="text" name="rollNumber" ngModel required />
+      </div>
+
+      <div>
+        <label>Email:</label>
+        <input type="email" name="email" ngModel required />
+      </div>
+
+      <div>
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" ngModel /> Male
+        <input type="radio" name="gender" value="Female" ngModel /> Female
+      </div>
+
+      <div>
+        <label>Branch:</label>
+        <select name="branch" ngModel required>
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="MECH">MECH</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Contact Number:</label>
+        <input type="text" name="contactNumber" ngModel required />
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+</body>
+
+
+faculty.component.html
+
+<h2>Faculty Registration 📚</h2>
+<img src="assets/fact.jpeg" alt="Faculty Image" width="200" />
+
+<body>
+
+  <div class="form-container">
+    <h3>Faculty Registration Form</h3>
+    <form>
+      <div>
+        <label>Full Name:</label>
+        <input type="text" name="fullName" ngModel required />
+      </div>
+
+      <div>
+        <label>EMP ID:</label>
+        <input type="text" name="EMPID" ngModel required />
+      </div>
+
+      <div>
+        <label>Email:</label>
+        <input type="email" name="email" ngModel required />
+      </div>
+
+      <div>
+        <label>Gender:</label>
+        <input type="radio" name="gender" value="Male" ngModel /> Male
+        <input type="radio" name="gender" value="Female" ngModel /> Female
+      </div>
+
+      <div>
+        <label>Department:</label>
+        <select name="Department" ngModel required>
+          <option value="CSE">CSE</option>
+          <option value="ECE">ECE</option>
+          <option value="EEE">EEE</option>
+          <option value="MECH">MECH</option>
+        </select>
+      </div>
+
+      <div>
+        <label>Contact Number:</label>
+        <input type="text" name="contactNumber" ngModel required />
+      </div>
+
+      <button type="submit">Register</button>
+    </form>
+  </div>
+
+</body>
+
+
+style.css
+
+
+body::before {
+    content: "";
+    background-image: url('assets/colg.jpg'); /* 👈 your college image */
+    background-size: cover; /* cover the whole screen */
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.1; /* 👈 makes it look like a faint watermark */
+    position: fixed; /* keeps it fixed even when scrolling */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1; /* pushes it behind all content */
+  }
+  
+  .container {
+    display: flex; /* Arrange child components side by side */
+    justify-content: space-around; /* Add space between them */
+    align-items: flex-start;
+    margin-top: 30px;
+  }
+  
+  app-student, app-faculty {
+    flex: 1; /* Let them share space equally */
+    margin: 10px;
+    background-color: #f0f0f0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+  }
+  
+
+
+app.component.ts
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { StudentComponent } from './student/student.component';
+import { FacultyComponent } from './faculty/faculty.component';
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [RouterOutlet,StudentComponent,FacultyComponent],
+  templateUrl: './app.component.html',
+  styleUrl: './app.component.css'
+})
+export class AppComponent {
+  title = 'exp2';
+}
+
+
+angular.json
+
+ "assets": [
+               "src/assets",
+               "src/favicon.ico"
+              ],
+   
+
+
+student.component.css
+
+
+body {
+  background-color: #d3d3d3; /* Light gray background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.form-container {
+  background-color: pink;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  width: 350px;
+}
+
+.form-container h3 {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.form-container div {
+  margin-bottom: 15px;
+}
+
+.form-container label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container select {
+  width: 100%;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.form-container button {
+  width: 100%;
+  padding: 10px;
+  background-color: blue;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.form-container button:hover {
+  background-color: darkgreen;
+}
+
+faculty.component.ts
+
+
+body {
+    background-color: #d3d3d3; /* Light gray background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: Arial, sans-serif;
+  }
+  
+  .form-container {
+    background-color: pink;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    width: 350px;
+  }
+  
+  .form-container h3 {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .form-container div {
+    margin-bottom: 15px;
+  }
+  
+  .form-container label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  .form-container input[type="text"],
+  .form-container input[type="email"],
+  .form-container select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+  }
+  
+  .form-container button {
+    width: 100%;
+    padding: 10px;
+    background-color: blue;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  .form-container button:hover {
+    background-color: darkgreen;
+  }

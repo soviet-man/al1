@@ -1,0 +1,206 @@
+app.html
+
+<h1>🛒 Online Shopping Cart</h1>
+
+<div style="display: flex; gap: 40px;">
+  <app-product></app-product>
+  <app-cart></app-cart>
+</div>
+
+app.ts
+
+import { Component } from '@angular/core';
+import { Product } from './product/product';
+import { Cart } from './cart/cart';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [Product, Cart],
+  templateUrl: './app.html',
+  styleUrls: ['./app.css']
+})
+export class App {
+  protected title = 'EXP-6-Services';
+}
+
+cart.html
+<h2>Your Cart</h2>
+
+<ul style="padding: 0;">
+  <li *ngFor="let item of cartItems; index as i" 
+      style="list-style: none; display: flex; align-items: center; margin-bottom: 15px;">
+
+    <!-- Product Image -->
+    <img [src]="item.image" alt="{{ item.name }}" 
+         style="width: 80px; height: 80px; object-fit: cover; margin-right: 10px; border-radius: 8px;">
+
+    <!-- Product Info -->
+    <div style="flex: 1;">
+      <strong>{{ item.name }}</strong> - ₹{{ item.price }}
+    </div>
+
+    <!-- Remove Button -->
+    <button (click)="removeItem(i)" 
+            style="margin-left: 10px; padding: 5px 10px; background-color: red; color: white; border: none; border-radius: 5px;">
+      Remove
+    </button>
+  </li>
+</ul>
+
+<!-- Empty Cart Message -->
+<p *ngIf="!cartItems.length">Cart is empty</p>
+
+<!-- Only show if cart has items -->
+<div *ngIf="cartItems.length">
+  <h3>Items in Cart:</h3>
+  <p>{{ cartItemNames }}</p>
+  
+</div>
+
+cart.ts
+
+import { Component, OnInit } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CartData1Service } from '../cart-data1';
+
+@Component({
+  selector: 'app-cart',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './cart.html',
+  styleUrl: './cart.css'
+})
+export class Cart implements OnInit {
+  cartItems: any[] = [];
+  total: number = 0;
+
+  constructor(public cartData1: CartData1Service) {}
+
+  ngOnInit(): void {
+    this.loadCart();
+  }
+
+  removeItem(index: number): void {
+    this.cartData1.removeItem(index);
+    this.loadCart(); // Refresh cart after removing
+  }
+
+  // Automatically computed names of items in cart
+  get cartItemNames(): string {
+    return this.cartItems.map(item => `${item.brand} ${item.model}`).join(', ');
+  }
+
+  // Load cart items and update total
+  loadCart(): void {
+    this.cartItems = this.cartData1.getCartItems();
+    console.log('Cart Items:', this.cartItems); 
+    this.total = this.cartData1.getTotal();
+    console.log('Total Price:', this.total);
+  }
+}
+
+product.html
+
+<h2>Available Products</h2>
+
+<!-- Show running total -->
+<h3>Total in Cart: ₹{{ total }}</h3>
+
+<!-- Category filter buttons -->
+<div style="margin-bottom: 20px;">
+  <button *ngFor="let category of categories"
+          (click)="setCategory(category)"
+          [style.backgroundColor]="selectedCategory === category ? '#007bff' : '#ccc'"
+          style="margin-right: 10px; color: white; border: none; padding: 8px 12px; border-radius: 5px;">
+    {{ category }}
+  </button>
+</div>
+
+<!-- Product cards -->
+<div *ngFor="let product of filteredProducts" 
+     style="margin-bottom: 20px; border: 1px solid #ccc; padding: 10px; width: 250px; display: inline-block; margin-right: 10px;">
+  <img [src]="product.image" alt="{{ product.model }}" width="150" height="120" style="display: block; margin-bottom: 10px;">
+  <strong>{{ product.brand }} {{ product.model }}</strong><br>
+  Category: {{ product.category }}<br>
+  Price: ₹{{ product.price }}<br><br>
+  <button (click)="addToCart(product)">Add to Cart</button>
+</div>
+
+product.ts
+
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { CartData1Service } from '../cart-data1';
+
+
+@Component({
+  selector: 'app-product',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './product.html',
+  styleUrl: './product.css'
+})
+export class Product {
+  selectedCategory: string = 'All'; // Default shows all products
+  total: number = 0; // Total cart amount
+
+  categories = ['All', 'Laptop', 'Mobile', 'Headphones','Toys'];
+
+  products = [
+    { category: 'Laptop', brand: 'Dell', model: 'Inspiron 15', price: 60000, image: '/assets/dell-inspiron.jpg' },
+    { category: 'Laptop', brand: 'HP', model: 'Pavilion x360', price: 58000, image: 'assets/hp-pavilion.jpg' },
+    { category: 'Mobile', brand: 'Samsung', model: 'Galaxy S21', price: 50000, image: 'assets/samsung-s21.jpeg' },
+    { category: 'Mobile', brand: 'Apple', model: 'iPhone 13', price: 70000, image: 'assets/iphone13.jpeg' },
+    { category: 'Headphones', brand: 'Boat', model: 'Rockerz 550', price: 1500, image: 'assets/boat-rockerz.jpeg' },
+    { category: 'Headphones', brand: 'Sony', model: 'WH-1000XM4', price: 25000, image: 'assets/sony-xm4.jpeg' },
+    { category: 'Toys', brand: 'SoftToy', model: 'Teddy Bear', price: 700, image: 'assets/teddy.jpeg' },
+  { category: 'Toys', brand: 'SoftToy', model: 'Cute Teddy', price: 800, image: 'assets/teddy1.jpeg' },
+  { category: 'Toys', brand: 'SoftToy', model: 'Small Teddy', price: 500, image: 'assets/smallteddy.jpeg' },
+  { category: 'Toys', brand: 'Barbie', model: 'Fashion Doll', price: 1500, image: 'assets/barbie.jpg' },
+  { category: 'Toys', brand: 'Barbie', model: 'Barbie Princess', price: 1800, image: 'assets/barbie1.jpg' },
+  { category: 'Toys', brand: 'Toy Phone', model: 'Baby Phone', price: 300, image: 'assets/bphone.jpg' },
+  { category: 'Toys', brand: 'Toy Phone', model: 'Color Baby Phone', price: 350, image: 'assets/bphone1.jpg' },
+  { category: 'Toys', brand: 'Truck', model: 'Mini Truck', price: 900, image: 'assets/truck.jpeg' }
+  ];
+
+  constructor(private cartData1: CartData1Service) {
+    this.total = this.cartData1.getTotal(); // initialize total
+  }
+
+  addToCart(product: any) {
+  const cartItem = {
+    ...product,
+    name: `${product.brand} ${product.model}` // create a proper name
+  };
+  this.cartData1.addToCart(cartItem);
+  this.total = this.cartData1.getTotal();
+  alert(`${cartItem.name} added to cart!`);
+}
+
+
+  get filteredProducts() {
+    if (this.selectedCategory === 'All') return this.products;
+    return this.products.filter(p => p.category === this.selectedCategory);
+  }
+
+  setCategory(category: string) {
+    this.selectedCategory = category;
+  }
+}
+
+styles.css
+
+/* You can add global styles to this file, and also import other style files */
+/* styles.css */
+body {
+  margin: 0;
+  padding: 0;
+  background-image: url('/assets/bgk.jpg'); /* Path to image */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+}
+

@@ -1,0 +1,274 @@
+homt.ts
+import { Component } from '@angular/core';
+import {Router} from'@angular/router';
+
+@Component({
+  selector: 'app-home',
+  standalone: true,
+  imports: [],
+  templateUrl: './home.html',
+  styleUrl: './home.css'
+})
+export class Home {
+  constructor(private router: Router) {}
+
+  goToDestination() {
+    this.router.navigate(['/destination']);
+  }
+
+  goToBooking() {
+    this.router.navigate(['/booking']);
+  }
+}
+
+home.html
+<div class="background"></div>
+
+<div class="home-container">
+  <h2>✈️ 🧳 Pack Your Bags - Let's Explore! 🧳 ✈️</h2>
+  <button (click)="goToDestination()">Destination</button>
+  <button (click)="goToBooking()">Booking</button>
+</div>
+
+destination.ts
+import { Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+@Component({
+  selector: 'app-destination',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './destination.html',
+  styleUrl: './destination.css'
+})
+export class Destination {
+        selected: string= '';
+}
+
+destination.html
+
+<div class="destination-wrapper">
+
+<h2>🌍 Choose Your Destination</h2>
+
+<!-- Destination Buttons -->
+<div class="buttons">
+  <button (click)="selected = 'Tirumala'">Tirumala</button>
+  <button (click)="selected = 'Arunachalam'">Arunachalam</button>
+  <button (click)="selected = 'Shiridi'">Shiridi</button>
+  <button (click)="selected = 'Badrinath'">Badrinath</button>
+</div>
+
+<!-- Destination Info -->
+<div *ngIf="selected === 'Tirumala'" class="destination">
+  <img src="/assets/Tirumala.png" alt="Tirumala">
+  <h3>Tirumala</h3>
+  <ul>
+    <li>Kapila teertha</li>
+    <li>Japali</li>
+    <li>Siripuram</li>
+  </ul>
+</div>
+
+<div *ngIf="selected === 'Arunachalam'" class="destination">
+  <img src="/assets/Arunachalam.png" alt="Arunachalam">
+  <h3>Arunachalam</h3>
+  <ul>
+    <li>Arunachalam</li>
+    <li>Mahabalipuram</li>
+    <li>Golden temple</li>
+  </ul>
+</div>
+
+<div *ngIf="selected === 'Shiridi'" class="destination">
+  <img src="/assets/Shiridi.png" alt="Shiridi">
+  <h3>Shiridi</h3>
+  <ul>
+    <li>Nasik</li>
+    <li>Traimbakeshwar</li>
+    <li>Solapur</li>
+  </ul>
+</div>
+
+<div *ngIf="selected === 'Badrinath'" class="destination">
+  <img src="/assets/Badrinath.png" alt="Badrinath">
+  <h3>Badrinath</h3>
+  <ul>
+    <li>kedarnath</li>
+    <li>Manasa Sarovar</li>
+    <li>Kailas Parvat</li>
+  </ul>
+</div>
+</div>
+
+home.css
+.home-container {
+  position: relative;
+  text-align: center;
+  margin-top: 50px;
+  padding: 40px;
+  height: 100vh;
+  color: green;
+  overflow: hidden;
+}
+
+.home-container::before {
+  content: '';
+  background-image: url('/assets/book.png');
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.6;
+  z-index: -1;
+  
+}
+
+button {
+    
+  margin: 10px;
+  padding: 10px 20px;
+  font-size: 18px;
+  color: black;
+}
+
+destination.css
+.destination-wrapper {
+  position: relative;
+  text-align: center;
+  padding: 30px;
+  min-height: 100vh;
+  color: #222;
+  z-index: 1;
+}
+
+.destination-wrapper::before {
+  content: '';
+  background-image: url('/assets/dest.png');
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  opacity: 0.4;
+  z-index: -1;
+}
+
+.buttons button {
+  margin: 8px;
+  padding: 10px 20px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+.destination img {
+  width: 300px;
+  border-radius: 10px;
+  margin-top: 20px;
+}
+
+booking.ts
+import { Component } from '@angular/core';
+import { FormsModule } from '@angular/forms'
+import { CommonModule } from '@angular/common';
+@Component({
+  selector: 'app-booking',
+  standalone: true,
+  imports: [FormsModule,CommonModule],
+  templateUrl: './booking.html',
+  styleUrl: './booking.css'
+})
+export class Booking {
+  name: string = '';
+  persons: number= 1;
+  destination: string = '';
+  submitted: boolean= false;
+
+  submitForm() {
+    console.log('Booking submitted');
+   this.submitted=true;
+  }
+
+}
+
+booking.html
+<h2>📝 Book Your Trip</h2>
+
+<form (ngSubmit)="submitForm()">
+  <div>
+    <label>Name:</label>
+    <input type="text" [(ngModel)]="name" name="name" required>
+  </div>
+
+  <div>
+    <label>No. of Persons:</label>
+    <input type="number" [(ngModel)]="persons" name="persons" required>
+  </div>
+
+  <div>
+    <label>Destination:</label>
+    <select [(ngModel)]="destination" name="destination" required>
+      <option value="">-- Select --</option>
+      <option value="Tirumala">Tirumala</option>
+      <option value="Arunachalam">Arunachalam</option>
+      <option value="Shiridi">Shiridi</option>
+      <option value="Badrinath">Badrinath</option>
+    </select>
+  </div>
+
+  <button type="submit">Confirm Booking</button>
+</form>
+
+<!-- Confirmation Message -->
+<div *ngIf="submitted" class="confirmation">
+  <p>✅ Booking Confirmed for <strong>{{ name }}</strong> to <strong>{{ destination }}</strong> with <strong>{{ persons }}</strong> persons.</p>
+</div>
+
+booking.css
+form div {
+  margin: 10px 0;
+}
+
+label {
+  display: inline-block;
+  width: 150px;
+}
+
+input, select {
+  padding: 5px;
+  width: 200px;
+}
+
+button {
+  margin-top: 15px;
+  padding: 8px 16px;
+}
+
+.confirmation {
+  margin-top: 20px;
+  color: green;
+  font-weight: bold;
+}
+
+app.ts
+import { Component } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+
+@Component({
+  selector: 'app-root',
+  imports: [RouterOutlet],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected title = 'ba4';
+}
+
+app.html
+<router-outlet> </router-outlet>
