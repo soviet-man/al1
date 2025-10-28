@@ -1,0 +1,177 @@
+exp7
+App.html
+
+<h1>Navigation Program</h1>
+<app-tab-container>
+  <app-tab title="Home">
+    <h2>Welcome to Digital World!</h2>
+    <ul>
+      <li>The Place Where We are Saving the World from Digital Crimes.</li>
+    </ul>
+  </app-tab>
+  <app-tab title="About">
+    <h3>Freelancer</h3>
+    <ul>
+    <li><p>Security Services</p></li>
+    <li><p>System Security</p></li>
+    </ul>
+  </app-tab>
+  <app-tab title="Contact">
+    <h3>Contact Us:</h3>
+    <ul>
+    <li><p>Email: 239x5a05k9@gprec.ac.in</p></li>
+    <li><p>Phone.No: 6303451007</p></li>
+    </ul>
+  </app-tab>
+</app-tab-container>
+
+App.Css
+
+h1{
+    display: flex;
+    justify-content: center;
+    font-family: Arial, Helvetica, sans-serif;
+    
+}
+
+app.ts
+
+import { Component, signal } from '@angular/core';
+import { RouterOutlet } from '@angular/router';
+import { Tab } from './tab/tab';
+import { TabContainer } from './tab-container/tab-container';
+@Component({
+  selector: 'app-root',
+  imports: [Tab,TabContainer],
+  templateUrl: './app.html',
+  styleUrl: './app.css'
+})
+export class App {
+  protected readonly title = signal('exp7');
+}
+
+tab.html
+
+<div *ngIf="active" class="tab-content">
+    <ng-content></ng-content>
+</div>
+
+tab.css
+
+.tab-content{
+    padding: 15px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    background-color: beige;
+    color: black;
+    margin-top: -5px;    
+}
+
+tab.ts
+
+import { CommonModule } from '@angular/common';
+import { Component, Input } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-tab',
+  imports: [FormsModule,FormsModule,CommonModule],
+  templateUrl: './tab.html',
+  styleUrl: './tab.css'
+})
+export class Tab {
+   @Input() title!:string;
+   active=false;
+}
+
+tab-container.html
+
+<div class="tabs">
+      <div 
+        *ngFor="let tab of tabs; let i = index" 
+        class="tab" 
+        [class.active-tab]="tab.active"
+        (click)="selectTab(i)">
+        {{ tab.title }}
+      </div>
+    </div>
+<ng-content></ng-content>
+
+tab-container.css
+
+.tabs {
+      display: flex;
+      border-bottom: 1px solid #ccc;
+    }
+    .tab {
+      padding: 10px 20px;
+      cursor: pointer;
+      background-color: #eee;
+      margin-right: 5px;
+      border-radius: 4px 4px 0 0;
+    }
+    .active-tab {
+      background-color: #4285f4;
+      color: white;
+    }
+    
+tab-container.ts
+
+import { AfterContentInit, Component, ContentChildren, QueryList } from '@angular/core';
+import { Tab } from '../tab/tab';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+@Component({
+  selector: 'app-tab-container',
+  imports: [FormsModule,CommonModule],
+  templateUrl: './tab-container.html',
+  styleUrl: './tab-container.css'
+})
+export class TabContainer implements AfterContentInit{
+  @ContentChildren(Tab) tabs!:QueryList<Tab>
+  ngAfterContentInit(){
+    const activeTab=this.tabs.filter(tab=>tab.active)
+    if(activeTab.length==0)
+    {
+      this.selectTab(0);
+    }
+  }
+  selectTab(index:number){
+    this.tabs.forEach((tab,i)=>tab.active=(i==index));
+
+  }
+}
+-------------------------------------------------------------------------------------------------------------------
+exp8
+app.ts
+import { Component } from '@angular/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'app-root',
+  standalone: true,
+  imports: [HttpClientModule, CommonModule],
+  template: `
+    <h3>Data from Server</h3>
+    <button (click)="getData()">Load</button>
+
+    <ul *ngIf="data.length > 0; else noData">
+      <li *ngFor="let item of data">{{ item.title }}</li>
+    </ul>
+
+    <ng-template #noData>
+      <p>No data loaded yet.</p>
+    </ng-template>
+  `
+})
+export class App {
+  data: any[] = [];
+
+  constructor(private http: HttpClient) {}
+
+  getData() {
+    this.http.get<any[]>('https://jsonplaceholder.typicode.com/posts')
+      .subscribe(res => this.data = res.slice(0, 5)); // get first 5 items
+  }
+}
